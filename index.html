@@ -620,7 +620,7 @@ route();
 (function(){
  if(reduce||!window.matchMedia('(pointer:fine)').matches)return;
  var rk=$('rocket'),flame=rk.querySelector('.flame'),tc=$('trail'),tx=tc.getContext('2d'),root=document.documentElement;
- var x=0,y=0,ax=0,ay=0,lx=0,ly=0,lt=0,moved=0,speed=0,ang=-45,head=-45,pts=[],on=false,loop=0;
+ var inside=false,sx=0,sy=0,x=0,y=0,ax=0,ay=0,lx=0,ly=0,lt=0,moved=0,speed=0,ang=-45,head=-45,pts=[],on=false,loop=0;
  function size(){var d=Math.min(2,window.devicePixelRatio||1);tc.width=innerWidth*d;tc.height=innerHeight*d;tx.setTransform(d,0,0,d,0,0)}
  size();window.addEventListener('resize',size);
  function turn(a,b){return ((b-a)%360+540)%360-180}
@@ -629,6 +629,7 @@ route();
   if(e.pointerType==='touch'){hide();return}
   var now=performance.now();
   /* text fields keep the normal caret so typing stays easy */
+  inside=true;sx=e.clientX;sy=e.clientY;
   if(e.target.closest&&e.target.closest('input,textarea,select')){hide();return}
   if(!on){on=true;x=ax=lx=e.clientX;y=ay=ly=e.clientY;lt=now;root.classList.add('rocket-on');rk.style.opacity=1;loop=requestAnimationFrame(draw)}
   x=e.clientX;y=e.clientY;
@@ -637,18 +638,25 @@ route();
   if(Math.hypot(x-ax,y-ay)>6){head=Math.atan2(y-ay,x-ax)*180/Math.PI+90;ax=x;ay=y}
   rk.classList.toggle('over',!!(e.target.closest&&e.target.closest('a,button,summary,label')));
  },{passive:true});
- document.documentElement.addEventListener('mouseleave',hide);
- window.addEventListener('blur',hide);
+ document.documentElement.addEventListener('mouseleave',function(){inside=false;hide()});
+ window.addEventListener('blur',function(){inside=false;hide()});
+ /* scrolling moves content under a still mouse without a pointermove: look again */
+ var sq=0;
+ window.addEventListener('scroll',function(){if(!inside||sq)return;sq=requestAnimationFrame(function(){sq=0;
+  var t=document.elementFromPoint(sx,sy),field=!!(t&&t.closest('input,textarea,select'));
+  if(field){if(on)hide();return}
+  if(!on){on=true;x=ax=sx;y=ay=sy;root.classList.add('rocket-on');rk.style.opacity=1;loop=requestAnimationFrame(draw)}
+  rk.classList.toggle('over',!!(t&&t.closest('a,button,summary,label')))})},{passive:true});
  function draw(now){
   /* settle into the idle pose gradually: wait 0.4s, then ease in and out over 1.6s */
   var rest=now-moved-400,idle=rest>0,e=Math.max(0,Math.min(1,rest/1600));e=e*e*(3-2*e);
-  var want=head+turn(head,-45)*e,bob=0,sway=0;
+  var want=head,bob=0,sway=0;
   if(now-moved>60)speed*=.85;
-  bob=Math.sin(now/320)*4*e;sway=Math.sin(now/520)*7*e;
+  
   /* on the banner, swing to point down near the bottom centre */
   if(current==='home'&&W){var r=cv.getBoundingClientRect();
    if(y>=r.top&&y<=r.bottom){var d=Math.hypot(x-(r.left+W/2),y-(r.bottom-24-cell/2)),n=Math.max(0,Math.min(1,1-(d-cell/2)/260));n=n*n*(3-2*n);
-    want+=turn(want,180)*n;if(n>.85){bob=Math.sin(now/170)*5;sway=0}}}
+    want+=turn(want,180)*n;if(n>.85)bob=Math.sin(now/170)*5*(1-e)}}
   ang+=turn(ang,want)*.18;
   rk.style.transform='translate('+x+'px,'+(y+bob)+'px) rotate('+(ang+sway).toFixed(1)+'deg)';
   var f=(.75+Math.min(1,speed/2)*.7)*(1-e)+.55*e+Math.sin(now/45)*.15;
