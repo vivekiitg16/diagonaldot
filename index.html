@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>diagonaldot | Design partner for start-ups and inventors, India</title>
-<meta name="description" content="diagonaldot designs products, identities and brands for start-ups, entrepreneurs and inventors. Based in Gurgaon, India, working worldwide.">
+<meta name="description" content="diagonaldot designs products, identities and brands for start-ups, entrepreneurs and inventors. Based in Bangalore, India, working worldwide.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
@@ -80,6 +80,8 @@ nav a.navcta{display:none}
 
 @media (max-height:520px) and (orientation:landscape){.hero{min-height:0;padding-block:72px 40px}.hero h1{font-size:clamp(28px,9vh,40px);margin-bottom:14px;max-width:none}.hero .lede{font-size:15px;margin-bottom:20px}}
 .cclose{margin-left:12px}
+.mega .hl{display:block}
+@media (max-width:600px){.mega{font-size:min(44px,10vw)}.mega .hl:first-child{white-space:nowrap}}
 .belief .bl{display:block}.belief .chosen{color:var(--orange)}
 @media (max-width:600px){.belief{font-size:clamp(20px,6.4vw,30px)}.belief .bl{white-space:nowrap}}
 
@@ -221,12 +223,15 @@ nav a.navcta{display:none}
  .more{grid-template-columns:1fr}
 }
 
-/* home services: one row of equal blocks, swipes sideways on narrower screens */
-.srow{grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
+/* home services: carousel */
+.srow{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(calc((100% - 72px)/4),calc((100% + var(--bleed,0px) - 96px)/4.15));overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;align-items:stretch;padding:28px var(--bleed,28px) 88px 28px;margin:-28px calc(-1*var(--bleed,28px)) -88px -28px;scroll-padding-inline:28px;overscroll-behavior-x:contain}.srow::-webkit-scrollbar{display:none}.srow>*{scroll-snap-align:start}
+.car-ctl{position:relative;z-index:2;display:flex;justify-content:center;gap:12px;margin-top:28px}
+.car-btn{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--black);background:transparent;color:var(--black);display:grid;place-items:center;cursor:pointer;transition:background .25s,color .25s,transform .25s,opacity .25s}.car-btn svg{width:22px;height:22px}.car-btn:hover:not(:disabled){background:var(--black);color:#fff;transform:translateY(-3px)}.car-btn:disabled{opacity:.3;cursor:default}.car-btn:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
 .srow .body{padding:28px}
 .ico{width:48px;height:48px;border-radius:var(--r2);background:var(--black);display:grid;place-items:center;flex:none;margin-bottom:12px}
 .ico svg{width:24px;height:24px;display:block}
-@media (max-width:960px){.srow{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(280px,78%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.srow>*{scroll-snap-align:start}}
+@media (max-width:960px){.srow{grid-auto-columns:min(280px,78%)}}
+@media (prefers-reduced-motion:reduce){.srow{scroll-behavior:auto}}
 
 /* who we partner with */
 .partners{background:var(--chalk)}
@@ -557,10 +562,10 @@ nav a[aria-current=page]::after{transform:scaleX(1)}
  <div class="hero" id="hero">
   <canvas id="sweep" aria-hidden="true"></canvas>
   <div class="wrap">
-   <p class="eyebrow mono"><span class="dot"></span>Design studio for start-ups, entrepreneurs and inventors · Gurgaon, India</p>
-   <h1 class="mega">The future is here. Let’s design it for humankind<span class="o">.</span></h1>
+   <p class="eyebrow mono"><span class="dot"></span>Design studio for start-ups, entrepreneurs and inventors · Bangalore, India</p>
+   <h1 class="mega"><span class="hl">The future is here.</span> <span class="hl">Let’s design it together<span class="o">.</span></span></h1>
    <p class="lede">We’re your design partner for products, identities and brands that people stepping into the future don’t just need, but desire.</p>
-   <div class="cta-row"><a class="btn light" href="#lets" data-need="Not sure yet">Book a call</a><a class="btn ghost" href="#what" data-scroll="what">See what we design</a></div>
+   <div class="cta-row"><a class="btn light" href="#lets" data-need="Not sure yet">Book a free sprint now</a><a class="btn ghost" href="#what" data-scroll="what">See what we design</a></div>
   </div>
  </div>
 
@@ -568,13 +573,13 @@ nav a[aria-current=page]::after{transform:scaleX(1)}
   <div class="wrap">
    <p class="eyebrow mono"><span class="dot"></span>our belief</p>
    <div class="sec-head" style="margin-bottom:0"><h2 class="display belief"><span class="bl">Needed gets you used.</span> <span class="bl">Desired gets you <span class="chosen">chosen</span><span style="color:var(--orange-deep)">.</span></span></h2>
-   <p class="lede">As technology grows less mechanical, it has to grow more humane. So we design for people as they are: curious, hurried, distracted and hopeful.</p></div>
+   <p class="lede">In a world where everyone has plenty of choices and so little time to pay attention, being desirable is what you want people to feel about you. We help you build products, identities, and personalities which are desired, not only needed.</p></div>
    <p class="eyebrow mono metrics-eyebrow"><span class="dot"></span>team metrics</p>
    <div class="stats">
     <div><b>8+</b><span>Years designing B2B and B2C products for global markets</span></div>
     <div><b>20+</b><span>International markets with product deployment</span></div>
     <div><b>12+</b><span>International and national large-scale corporations worked for</span></div>
-    <div><b>10+</b><span>Fields covered: Energy, Finance, HMI, AR/VR, Devices and more</span></div>
+    <div><b>10+</b><span>Fields covered: Energy, Finance, HMI, AR/VR, Devices and more<i style="color:var(--orange);font-style:normal">...</i></span></div>
    </div>
   </div>
  </section>
@@ -583,15 +588,14 @@ nav a[aria-current=page]::after{transform:scaleX(1)}
 
  <section id="what">
   <div class="wrap">
-   <div class="sec-head"><h2 class="display">Our services<span style="color:var(--orange-deep)">.</span></h2><p>Start with one, or build all three together so they feel like one idea.</p></div>
-   <div class="grid srow" id="home-services"></div>
-   <p class="sec-foot"><a class="btn ghost onlight" href="#services">See what you get from each</a></p>
+   <div class="sec-head"><h2 class="display">Our services<span style="color:var(--orange-deep)">.</span></h2><p>From the first screen to the box it arrives in. Start with one service, or combine them so everything you put out feels like one idea.</p></div>
+   <div class="car"><div class="grid srow" id="home-services" tabindex="-1"></div><div class="car-ctl"><button class="car-btn" type="button" id="svc-prev" aria-label="Previous services"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="car-btn" type="button" id="svc-next" aria-label="Next services"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
   </div>
  </section>
 
  <section class="partners">
   <div class="wrap">
-   <div class="sec-head"><h2 class="display">Who we partner with<span style="color:var(--orange-deep)">.</span></h2><p>The future won’t arrive on its own. Someone has to found it, fund it, build it or invent it. If that’s you, we’d like to design it with you.</p></div>
+   <div class="sec-head"><h2 class="display">We love to partner with the bold and the brave<span style="color:var(--orange-deep)">.</span></h2><p>The future won’t arrive on its own. Someone has to found it, fund it, build it or invent it. If that’s you, we’d like to design it with you.</p></div>
    <div class="grid cards3">
     <div class="pcard"><div class="phd"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#F5F3F0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 2.2 4.5 5.2 4.5 8.5V16h-9v-4.5C7.5 8.2 9 5.2 12 3z"/><path d="M7.5 12.5L5 15.5V19l2.5-3M16.5 12.5l2.5 3V19l-2.5-3M10.5 18.5V21M13.5 18.5V21"/></g><circle cx="12" cy="10" r="1.6" fill="#E5482D"/></svg><h3>Start-ups</h3></div><p>You’re moving fast and the product has to make sense at first touch. We help you find what matters, test it and ship it.</p></div>
     <div class="pcard"><div class="phd"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#F5F3F0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5L10 11l3.5 5 2-2.5 5 7z"/><path d="M10 11V3.5h6L14.5 5.75 16 8h-6"/></g><circle cx="19" cy="11" r="1.6" fill="#E5482D"/></svg><h3>Entrepreneurs</h3></div><p>You’ve seen an opportunity others haven’t. We help you give it a name, a face and a product people can try.</p></div>
@@ -722,7 +726,7 @@ nav a[aria-current=page]::after{transform:scaleX(1)}
    </div>
    <div class="facts-card">
     <dl style="margin:0;display:grid;gap:24px">
-     <div><dt>based in</dt><dd>Gurgaon, India · IST (UTC+5:30)</dd></div>
+     <div><dt>based in</dt><dd>Bangalore, India · IST (UTC+5:30)</dd></div>
      <div><dt>education</dt><dd>M.Des, IIT Guwahati, 2016<br>B.Tech, Mechanical Engineering, 2014</dd></div>
      <div><dt>tools</dt><dd>Figma, Miro, Jira, Confluence, Illustrator, Photoshop, After Effects, Autodesk Alias</dd></div>
      <div><dt>recognition</dt><dd>Part of the team behind a water purifier that won India’s Best Design Project Award, 2019</dd></div>
@@ -776,7 +780,7 @@ nav a[aria-current=page]::after{transform:scaleX(1)}
      <label for="f-co2">Company <span class="o">(optional)</span><input id="f-co2" name="co" autocomplete="organization"></label>
      <label for="f-need2">What do you need?
       <select id="f-need2" name="need">
-       <option>UI/UX design</option><option>End-to-end product development</option><option>Brand identity design</option><option>Industrial design</option><option>Collaterals and digital marketing</option><option selected>Not sure yet</option>
+       <option>UI/UX design</option><option>End-to-end product development</option><option>Brand identity design</option><option>Industrial design</option><option>Structural packaging</option><option>Collaterals and digital marketing</option><option selected>Not sure yet</option>
       </select>
      </label>
      <label for="f-msg2">The problem, in your words<textarea id="f-msg2" name="msg" required></textarea></label>
@@ -794,7 +798,7 @@ nav a[aria-current=page]::after{transform:scaleX(1)}
    <div class="facts-card">
     <dl style="margin:0;display:grid;gap:24px">
      <div><dt>email</dt><dd class="h3">vivekiitg16@gmail.com</dd></div>
-     <div><dt>studio</dt><dd>Gurgaon, India<br>Working with teams worldwide</dd></div>
+     <div><dt>studio</dt><dd>Bangalore, India<br>Working with teams worldwide</dd></div>
      <div><dt>hours</dt><dd>India time (UTC+5:30). Calls can be set to suit your time zone.</dd></div>
      <div><dt>what happens next</dt><dd>1. We read your message.<br>2. We book a 30 minute call.<br>3. You get a written scope and a quote.</dd></div>
     </dl>
@@ -824,7 +828,7 @@ nav a[aria-current=page]::after{transform:scaleX(1)}
     <label for="f-co"><span>Company <span class="opt">(optional)</span></span><input id="f-co" name="co" autocomplete="organization"></label>
     <label for="f-need">What do you need?
      <select id="f-need" name="need">
-      <option>UI/UX design</option><option>End-to-end product development</option><option>Brand identity design</option><option>Industrial design</option><option selected>Not sure yet</option>
+      <option>UI/UX design</option><option>End-to-end product development</option><option>Brand identity design</option><option>Industrial design</option><option>Structural packaging</option><option selected>Not sure yet</option>
      </select>
     </label>
     <label for="f-msg">The problem, in your words<textarea id="f-msg" name="msg" required></textarea></label>
@@ -852,7 +856,7 @@ nav a[aria-current=page]::after{transform:scaleX(1)}
     <p class="muted" style="color:var(--ash)">A UI/UX and digital design studio for teams building products people rely on.</p>
    </div>
    <div><p class="lbl">pages</p><ul><li><a href="#home">Home</a></li><li><a href="#work">Work</a></li><li><a href="#services">Services</a></li><li><a href="#process">Process</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></div>
-   <div><p class="lbl">say hello</p><ul><li>vivekiitg16@gmail.com</li><li>Gurgaon, India</li></ul></div>
+   <div><p class="lbl">say hello</p><ul><li>vivekiitg16@gmail.com</li><li>Bangalore, India</li></ul></div>
   </div>
   <div class="legal small"><span>© 2026 diagonaldot</span><span>UI/UX and digital design</span></div>
  </div>
@@ -867,7 +871,8 @@ var SERVICES=[
 {id:'ui-ux',nav:'UI/UX design',need:'UI/UX design',t:'UI/UX design',tag:'Easier to use, and tested before it is built.',s:'Research, flows, wireframes and finished screens for websites, apps and connected devices, tested with real people.',chain:['Research','Flows','Wireframes','Visual design','Prototype','Test with five people'],get:['User research and flows that cut the steps','Wireframes, visual design and responsive layouts','A clickable prototype tested with five people'],fit:'Your product is hard to use, or you are about to build and want to get it right first.',grid:[4,3]},
 {id:'product',nav:'End-to-end product development',need:'End-to-end product development',t:'End-to-end product development',tag:'One partner from first idea to live product.',s:'Research, design, prototype, design system, handoff and launch, with one studio holding the thread from first brief to release.',chain:['Brief','Research','Design','Design system','Handoff','Launch'],get:['A product brief with a clear scope','Tested screens and a design system','Handoff files and design reviews while engineers build','Launch checks and a ranked list of next improvements'],fit:'You have an idea or a rough brief and need a partner to take it all the way to launch.',grid:[5,3]},
 {id:'brand',nav:'Brand identity design',need:'Brand identity design',t:'Brand identity design',tag:'One company on every screen and page.',s:'A name, a mark, colours, type and a voice that look and sound like one company wherever people meet you.',chain:['Idea','Mark','Colour and type','Voice','Templates'],get:['Logo suite with clear-space and minimum-size rules','Colour, type, grid and icon rules','Tone-of-voice guide, plus templates for slides, social and stationery'],fit:'You are launching, or your brand looks different on every channel.',grid:[3,3]},
-{id:'industrial',nav:'Industrial design',need:'Industrial design',t:'Industrial design',tag:'Looks right, feels right, can be built.',s:'Physical products shaped for people and for manufacture: concept, form, ergonomics, prototype and engineering handoff.',chain:['Sketches','Form studies','Ergonomics','Prototype','Engineering drawings'],get:['Concept sketches and form studies','Ergonomics and user-fit checks','Prototype and drawings ready for engineering'],fit:'You are developing a device or product and want it to look right, feel right and be buildable.',grid:[4,3]}];
+{id:'industrial',nav:'Industrial design',need:'Industrial design',t:'Industrial design',tag:'Looks right, feels right, can be built.',s:'Physical products shaped for people and for manufacture: concept, form, ergonomics, prototype and engineering handoff.',chain:['Sketches','Form studies','Ergonomics','Prototype','Engineering drawings'],get:['Concept sketches and form studies','Ergonomics and user-fit checks','Prototype and drawings ready for engineering'],fit:'You are developing a device or product and want it to look right, feel right and be buildable.',grid:[4,3]},
+{id:'packaging',nav:'Structural packaging',need:'Structural packaging',t:'Structural packaging',tag:'A pack that protects, opens well and looks like you.',s:'Pack structures shaped for the product, the shelf and the shipping box: concept, dieline, materials, mock-up and production-ready files.',chain:['Brief','Structure concepts','Dieline','White mock-up','Production files'],get:['Structure concepts and dielines for the pack','White mock-ups to check fit, opening and look','Dieline and artwork files ready for your manufacturer'],fit:'You are launching a physical product and need a pack that protects it, opens well and looks like your brand.',grid:[4,3]}];
 
 var DOMAINS=[
 {t:'Energy management and EV charging',tag:'energy',cats:['UI/UX design','Design systems'],s:'Control and monitoring for bi-directional and one-way EV chargers, home energy apps and the design systems behind them.',q:'How does a homeowner know what the charger is doing, and trust it enough to let it export power?',grid:[4,3]},
@@ -875,7 +880,7 @@ var DOMAINS=[
 {t:'Smart devices and HMI',tag:'devices and HMI',cats:['UI/UX design','HMI'],s:'Remote control interfaces for smart TVs, home control flows and infotainment control architectures for the US, Europe and Asia-Pacific.',q:'How do you design for a screen people read from three metres away, with a remote that has a handful of buttons?',grid:[3,3]},
 {t:'AR, VR and connected lighting',tag:'AR and VR',cats:['UI/UX design','AR and VR'],s:'The first augmented reality lighting simulation at a global lighting company, retail AR interfaces and smart home lighting flows.',q:'How does a shopper judge how a light will look in their room before they buy it?',grid:[4,3]},
 {t:'Physical products and industrial design',tag:'industrial design',cats:['Industrial design'],s:'Product styling, prototyping and engineering integration. Part of the team on a water purifier that won India’s Best Design Project Award in 2019.',q:'Where does a screen end and the product begin?',grid:[5,3]}];
-var SKILLS=['UX strategy','User research','Information architecture','Interaction design','Wireframing and prototyping','Usability testing','Design systems','Brand identity','Industrial design','Graphic design','Responsive design','HMI','AR and VR','Motion design'];
+var SKILLS=['UX strategy','User research','Information architecture','Interaction design','Wireframing and prototyping','Usability testing','Design systems','Brand identity','Industrial design','Structural packaging','Graphic design','Responsive design','HMI','AR and VR','Motion design'];
 
 /* ================= HELPERS ================= */
 function mark(fill){var m=98,g=21,o='';for(var r=0;r<3;r++)for(var c=0;c<3;c++){var last=(c===2&&r===2);o+='<rect x="'+c*(m+g)+'" y="'+r*(m+g)+'" width="'+m+'" height="'+m+'" rx="'+((c+r)*m/8)+'" fill="'+(last?'#E5482D':fill)+'"/>'}return '<svg viewBox="0 0 336 336" aria-hidden="true">'+o+'</svg>'}
@@ -899,7 +904,8 @@ function $(id){return document.getElementById(id)}
 /* ================= RENDER ================= */
 /* services cards (home), icons from the original site */
 var ICON={layout:'<rect x="3.5" y="3.5" width="17" height="17" rx="2" fill="none" stroke="#F5F3F0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.5 10h17M10 10v10.5" fill="none" stroke="#F5F3F0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.8" cy="6.8" r="1.2" fill="#E5482D"/>',code:'<path d="M8 8l-4 4 4 4M16 8l4 4-4 4" fill="none" stroke="#F5F3F0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.4" fill="#E5482D"/>',product:'<path d="M12 3.5l7.5 4.2v8.6L12 20.5l-7.5-4.2V7.7z" fill="none" stroke="#F5F3F0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 7.7L12 12l7.5-4.3M12 12v8.5" fill="none" stroke="#F5F3F0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.4" fill="#E5482D"/>',brand:'<rect x="3.5" y="3.5" width="5" height="5" rx="0.5" fill="none" stroke="#F5F3F0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.8" fill="none" stroke="#F5F3F0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="18" r="2.5" fill="#E5482D"/>'};
-var SICON={'ui-ux':'layout',product:'code',brand:'brand',industrial:'product'};
+var SICON={'ui-ux':'layout',product:'code',brand:'brand',industrial:'product',packaging:'package'};
+ICON.package='<path d="M9 3.5h6v5h5.5v7H15v5H9v-5H3.5v-7H9z" fill="none" stroke="#F5F3F0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 8.5v7M15 8.5v7M3.5 12h17" fill="none" stroke="#F5F3F0" stroke-width="1.2" stroke-dasharray="1.6 2" stroke-linecap="round"/><circle cx="12" cy="12" r="1.4" fill="#E5482D"/>';
 var SART={
 'ui-ux':`<svg viewBox="0 0 640 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="640" height="480" fill="#121110"/>
 <g fill="none" stroke="#3A3734" stroke-width="2"><path d="M0 120H640M0 240H640M0 360H640M160 0V480M320 0V480M480 0V480" stroke-dasharray="2 10" stroke-linecap="round"/></g>
@@ -937,7 +943,15 @@ industrial:`<svg viewBox="0 0 640 480" preserveAspectRatio="xMidYMid slice" aria
 <rect x="446" y="248" width="70" height="8" rx="4" fill="#6B6661"/><rect x="446" y="268" width="46" height="8" rx="4" fill="#3A3734"/></svg>`};
 
 window.SART=SART;window.art=art;window.DOMAINS=DOMAINS;
-$('home-services').innerHTML=SERVICES.map(function(x,i){return '<a class="mcard" href="#services"><div class="art">'+SART[x.id]+'</div><div class="body"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[SICON[x.id]]+'</svg></span><div class="meta mono"><span>0'+(i+1)+'</span><span>'+(x.id==='brand'?'identities and brands':'products')+'</span></div><h3>'+x.t+'</h3><p class="muted">'+x.s+'</p><span class="go">Explore more</span></div></a>'}).join('');
+SART.packaging=`<svg viewBox="0 0 640 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="640" height="480" fill="#121110"/>
+<g fill="none" stroke="#3A3734" stroke-width="2"><path d="M0 120H640M0 240H640M0 360H640M160 0V480M320 0V480M480 0V480" stroke-dasharray="2 10" stroke-linecap="round"/></g>
+<g class="fl2"><rect x="122" y="120" width="62" height="62" fill="#1B1917" stroke="#A8A39D" stroke-width="3"/><rect x="60" y="190" width="250" height="120" fill="#1B1917" stroke="#A8A39D" stroke-width="3"/><rect x="122" y="310" width="62" height="62" fill="#1B1917" stroke="#A8A39D" stroke-width="3"/>
+<path d="M122 190V310M184 190V310M246 190V310" stroke="#6B6661" stroke-width="2.5" stroke-dasharray="7 7" class="dash"/><path d="M122 182h62M122 310h62" stroke="#6B6661" stroke-width="2.5" stroke-dasharray="7 7" class="dash"/><rect x="70" y="236" width="44" height="10" rx="5" fill="#6B6661"/><rect x="132" y="236" width="44" height="10" rx="5" fill="#E5482D"/><rect x="194" y="236" width="44" height="10" rx="5" fill="#6B6661"/><rect x="256" y="236" width="44" height="10" rx="5" fill="#3A3734"/></g>
+<path d="M326 250C350 228 372 222 392 224" fill="none" stroke="#6B6661" stroke-width="2.5" stroke-dasharray="4 8" stroke-linecap="round" class="dash"/>
+<g class="fl"><path d="M478 128L568 173L478 218L388 173Z" fill="#4E4A45" stroke="#A8A39D" stroke-width="3" stroke-linejoin="round"/><path d="M388 173L478 218V338L388 293Z" fill="#2A2724" stroke="#A8A39D" stroke-width="3" stroke-linejoin="round"/><path d="M478 218L568 173V293L478 338Z" fill="#34312E" stroke="#A8A39D" stroke-width="3" stroke-linejoin="round"/><path d="M478 250L568 205V227L478 272Z" fill="#E5482D"/><path d="M388 197L478 242" stroke="#6B6661" stroke-width="2.5" stroke-linecap="round"/><rect x="408" y="262" width="40" height="8" rx="4" fill="#6B6661" transform="rotate(26 408 262)"/></g>
+<g fill="none" stroke="#A8A39D" stroke-width="2" stroke-linecap="round"><path d="M596 170V290M588 170H604M588 290H604"/><path d="M60 396H310M60 388V404M310 388V404"/></g><rect x="100" y="418" width="150" height="8" rx="4" fill="#3A3734"/></svg>`;
+
+$('home-services').innerHTML=SERVICES.map(function(x,i){return '<a class="mcard" href="#services"><div class="art">'+SART[x.id]+'</div><div class="body"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[SICON[x.id]]+'</svg></span><div class="meta mono"><span>0'+(i+1)+'</span><span>'+(x.id==='brand'?'identities and brands':(x.id==='packaging'?'packaging':'products'))+'</span></div><h3>'+x.t+'</h3><p class="muted">'+x.s+'</p><span class="go">Explore more</span></div></a>'}).join('');
 
 /* work cards: home (first 3) and work page (filterable) */
 function workCard(x,i){return '<a class="mcard" href="#lets" data-need="Not sure yet"><div class="art">'+art(x.grid[0],x.grid[1],i%2===1,false)+'</div><div class="body"><div class="meta mono"><span>'+x.tag+'</span></div><h3>'+x.t+'</h3><p class="muted">'+x.s+'</p><div class="tags">'+x.cats.map(function(c){return '<span class="tag mono">'+c+'</span>'}).join('')+'</div><p class="status small"><i></i>Case study in progress</p><span class="go">Ask about this work</span></a>'.replace('</a>','</div></a>')}
@@ -952,7 +966,7 @@ var LETS_FAQ=[
 {q:'How is the work priced?',a:'Every project is quoted after a short call, so you know the scope and the price before we start. You get the scope and the quote in writing.'},
 {q:'How can we work together?',a:'Three ways: a focused sprint of one to two weeks with a fixed scope and price, an end-to-end project from discovery to handoff, or a design retainer with a set number of days each month. You can change the shape as the work changes.'},
 {q:'Do you use AI in your design work?',a:'Yes. It helps us explore options, write first drafts and tidy up faster. A person still decides who your users are, what the problem is and which trade-off to make, and every design is tested with real people before it goes to engineering.'},
-{q:'Which time zone do you work in?',a:'India time (UTC+5:30), from Gurgaon. We work with teams worldwide, and calls can be set to suit your time zone.'}];
+{q:'Which time zone do you work in?',a:'India time (UTC+5:30), from Bangalore. We work with teams worldwide, and calls can be set to suit your time zone.'}];
 $('faq-lets').innerHTML=faq(LETS_FAQ).replace(/<details>/g,'<details name="lets">');
 
 /* original band: stepped squares turning into dots */
@@ -1063,7 +1077,7 @@ analytics:'<path d="M6 20v-6M12 20V9M18 20v-4" fill="none" stroke="#F5F3F0" stro
 workshop:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5" fill="none" stroke="#F5F3F0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5" fill="none" stroke="#F5F3F0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5" fill="none" stroke="#F5F3F0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="17" cy="17" r="2.2" fill="#E5482D"/>',
 product:'<path d="M12 3.5l7.5 4.2v8.6L12 20.5l-7.5-4.2V7.7z" fill="none" stroke="#F5F3F0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 7.7L12 12l7.5-4.3M12 12v8.5" fill="none" stroke="#F5F3F0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.4" fill="#E5482D"/>',
 collateral:'<rect x="4.5" y="3.5" width="15" height="17" rx="2" fill="none" stroke="#F5F3F0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 8.5h8M8 12h5" fill="none" stroke="#F5F3F0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15.5" cy="16" r="1.6" fill="#E5482D"/>',
-brand:'<rect x="3.5" y="3.5" width="5" height="5" rx="0.5" fill="none" stroke="#F5F3F0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.8" fill="none" stroke="#F5F3F0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="18" r="2.5" fill="#E5482D"/>'};
+brand:'<rect x="3.5" y="3.5" width="5" height="5" rx="0.5" fill="none" stroke="#F5F3F0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.8" fill="none" stroke="#F5F3F0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="18" r="2.5" fill="#E5482D"/>',package:'<path d="M9 3.5h6v5h5.5v7H15v5H9v-5H3.5v-7H9z" fill="none" stroke="#F5F3F0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 8.5v7M15 8.5v7M3.5 12h17" fill="none" stroke="#F5F3F0" stroke-width="1.2" stroke-dasharray="1.6 2" stroke-linecap="round"/><circle cx="12" cy="12" r="1.4" fill="#E5482D"/>'};
 function icon(k){return '<span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[k]+'</svg></span>'}
 
 var SERVICES=[
@@ -1071,6 +1085,7 @@ var SERVICES=[
 {k:'code',t:'End-to-end product development',s:'One partner from first idea to live product: research, design, prototype, design system, handoff and launch.',get:['A product brief with a clear scope','Tested screens and a design system','Handoff files and design reviews while engineers build','Launch checks and a ranked list of next improvements'],fit:'You have an idea or a rough brief and need a partner to take it all the way to launch.'},
 {k:'brand',t:'Brand identity design',s:'A name, a mark, colours, type and a voice that look and sound like one company on every screen and page.',get:['Logo suite with clear-space and minimum-size rules','Colour, type, grid and icon rules','Tone-of-voice guide, plus templates for slides, social and stationery'],fit:'You are launching, or your brand looks different on every channel.'},
 {k:'product',t:'Industrial design',s:'Physical products shaped for people and for manufacture: concept, form, ergonomics, prototype and engineering handoff.',get:['Concept sketches and form studies','Ergonomics and user-fit checks','Prototype and drawings ready for engineering'],fit:'You are developing a device or product and want it to look right, feel right and be buildable.'},
+{k:'package',t:'Structural packaging',s:'Pack structures shaped for the product, the shelf and the shipping box: concept, dieline, materials, mock-up and production-ready files.',get:['Structure concepts and dielines for the pack','White mock-ups to check fit, opening and look','Dieline and artwork files ready for your manufacturer'],fit:'You are launching a physical product and need a pack that protects it, opens well and looks like your brand.'},
 {k:'collateral',t:'Collaterals and digital marketing',s:'The pages, posts and printed pieces that carry your brand to customers, each saying one clear thing.',get:['Brochures, decks, one-pagers and stationery','Social posts, ad creatives and email templates','Landing pages built to turn visitors into enquiries'],fit:'You have a product or brand and need materials that bring in customers.'}];
 
 var STEPS=[
@@ -1150,7 +1165,13 @@ wd.addEventListener('click',function(e){var cl=e.target.closest('.cclose');if(cl
  if(on&&openCard&&openCard!==card)setOpen(openCard,false);
  setOpen(card,on);openCard=on?card:null;keep(card,rm?60:1600)});
 
-var SMAP={layout:'ui-ux',code:'product',brand:'brand',product:'industrial'},COLART=`<svg viewBox="0 0 640 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="640" height="480" fill="#121110"/>
+(function(){var tr=document.getElementById('home-services'),pv=document.getElementById('svc-prev'),nx=document.getElementById('svc-next');if(!tr||!pv||!nx)return;
+function bl(){var r=tr.parentElement.getBoundingClientRect();tr.style.setProperty('--bleed',Math.max(0,Math.round(document.documentElement.clientWidth-r.right))+'px')}
+function st(){bl();var m=tr.scrollWidth-tr.clientWidth-2;pv.disabled=tr.scrollLeft<=2;nx.disabled=tr.scrollLeft>=m}
+function step(d){var c=tr.children[0];var w=c?c.getBoundingClientRect().width+24:300;tr.scrollBy({left:d*w,behavior:'smooth'})}
+pv.addEventListener('click',function(){step(-1)});nx.addEventListener('click',function(){step(1)});
+tr.addEventListener('scroll',st,{passive:true});window.addEventListener('resize',st);setTimeout(st,60);setTimeout(st,600);window.__svcCar=st})();
+var SMAP={layout:'ui-ux',code:'product',brand:'brand',product:'industrial',package:'packaging'},COLART=`<svg viewBox="0 0 640 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="640" height="480" fill="#121110"/>
 <g fill="none" stroke="#3A3734" stroke-width="2"><path d="M0 120H640M0 240H640M0 360H640M160 0V480M320 0V480M480 0V480" stroke-dasharray="2 10" stroke-linecap="round"/></g>
 <g class="fl"><rect x="96" y="70" width="190" height="270" rx="12" fill="#F5F3F0"/><rect x="118" y="96" width="30" height="30" rx="8" fill="#121110"/><circle cx="214" cy="111" r="15" fill="#E5482D"/><rect x="118" y="150" width="140" height="12" rx="6" fill="#121110"/><rect x="118" y="174" width="110" height="8" rx="4" fill="#A8A39D"/><rect x="118" y="192" width="132" height="8" rx="4" fill="#A8A39D"/><rect x="118" y="210" width="96" height="8" rx="4" fill="#A8A39D"/><rect x="118" y="262" width="140" height="52" rx="10" fill="#E6E3DF"/></g>
 <g class="fl2"><rect x="330" y="96" width="190" height="190" rx="20" fill="#E5482D"/><circle cx="425" cy="191" r="46" fill="#F5F3F0"/><rect x="358" y="244" width="76" height="10" rx="5" fill="#121110" opacity=".55"/></g>
