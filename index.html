@@ -131,11 +131,12 @@ nav a.navcta{display:none}
 #p-home .sec-head h2{max-width:20ch}
 
 /* stats */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:64px;border-top:1px solid var(--black)}
+.metrics-eyebrow{margin-top:64px;margin-bottom:16px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:0;border-top:1px solid var(--black)}
 .stats div{padding-top:24px}
 .stats b{display:block;font-weight:800;font-size:clamp(40px,7.4vw,64px);line-height:1;letter-spacing:-.03em;margin-bottom:12px}
 .stats span{color:var(--stone);display:block;max-width:24ch}
-@media (max-width:760px){.stats{grid-template-columns:1fr 1fr;row-gap:40px}}
+@media (max-width:760px){.stats{grid-template-columns:1fr 1fr;row-gap:32px}.stats span{max-width:none}}
 
 /* marquee */
 .marq{overflow:hidden;border-block:1px solid var(--mist);background:#fff;padding-block:24px}
@@ -568,11 +569,12 @@ nav a[aria-current=page]::after{transform:scaleX(1)}
    <p class="eyebrow mono"><span class="dot"></span>our belief</p>
    <div class="sec-head" style="margin-bottom:0"><h2 class="display belief"><span class="bl">Needed gets you used.</span> <span class="bl">Desired gets you <span class="chosen">chosen</span><span style="color:var(--orange-deep)">.</span></span></h2>
    <p class="lede">As technology grows less mechanical, it has to grow more humane. So we design for people as they are: curious, hurried, distracted and hopeful.</p></div>
+   <p class="eyebrow mono metrics-eyebrow"><span class="dot"></span>team metrics</p>
    <div class="stats">
-    <div><b>8+</b><span>years designing B2B and B2C products for global markets</span></div>
-    <div><b>3</b><span>countries where design teams were led: India, China and Poland</span></div>
-    <div><b>4</b><span>services, each ending with something you can use</span></div>
-    <div><b>5</b><span>fields: energy, finance, devices, AR and VR, physical products</span></div>
+    <div><b>8+</b><span>Years designing B2B and B2C products for global markets</span></div>
+    <div><b>20+</b><span>International markets with product deployment</span></div>
+    <div><b>12+</b><span>International and national large-scale corporations worked for</span></div>
+    <div><b>10+</b><span>Fields covered: Energy, Finance, HMI, AR/VR, Devices and more</span></div>
    </div>
   </div>
  </section>
